@@ -3,43 +3,56 @@ import { Image } from "astro:assets";
 import hero from "@/assets/hero.webp";
 
 const heroRibbonText =
-  "FLEXIBILITY • MENTAL CLARITY • EMOTIONAL BALANCE • REDUCING STRESS • ";
+  "FLEXIBILITY • MENTAL CLARITY • EMOTIONAL BALANCE • STRESS RELIEF • ";
+
+// All four copies share these settings, so the browser downloads one file.
+const heroImage = {
+  src: hero,
+  format: "avif",
+  quality: 60,
+  widths: [640, 900, 1200, 1536],
+  sizes:
+    "(min-width: 1280px) max(928px, 71vw, 174vh), (min-width: 640px) 120vw, 152vw",
+  loading: "eager",
+  fetchpriority: "high",
+} as const;
 ---
 
 <section
   id="home"
   data-motion-section
-  class="motion-reveal scroll-mt-28 bg-white pt-24 pb-4"
+  class="motion-reveal flex min-h-dvh flex-col bg-white py-2 sm:py-3"
 >
   <div
-    class="relative min-h-142.5 overflow-hidden rounded-[2.25rem] bg-lilac px-7 py-12 sm:px-12 lg:px-14 lg:py-14"
+    class="relative flex flex-1 flex-col overflow-hidden rounded-[2.25rem] bg-lilac px-6 pt-26 pb-12 sm:px-10 lg:px-14 lg:pb-14 xl:justify-center xl:pt-20 xl:pb-10"
   >
-    <!-- Desktop Visual Layer (hidden on mobile, visible on lg) -->
-    <div class="hidden lg:block">
+    <!-- Desktop Visual Layer (stacked layout below xl) -->
+    <div
+      class="absolute inset-y-0 left-0 z-10 hidden w-[52%] bg-linear-to-r from-lilac via-lilac/95 to-transparent xl:block"
+    >
+    </div>
+    <!--
+      Sized from the card's height so the figure always reaches its bottom edge:
+      the cutout's empty top (14%) is cropped, and the face stays right of the text.
+    -->
+    <div
+      class="absolute left-[calc(48%-0.244*var(--figure-width))] hidden aspect-3/2 w-(--figure-width) [--figure-width:max(58rem,calc((100dvh-1.5rem)*1.745))] xl:block"
+      style="top: calc(var(--figure-width) * -0.0933)"
+    >
       <Image
-        src={hero}
-        class="absolute -top-10 right-0 min-h-48 w-[58%] scale-120 object-cover [clip-path:inset(0_0_0_50%)]"
-        alt="Woman practicing a seated yoga pose"
-        loading="eager"
-        fetchpriority="high"
+        {...heroImage}
+        class="absolute inset-0 size-full max-w-none [clip-path:inset(0_0_0_50%)]"
+        alt="Woman leaning back in a yoga stretch with her arms extended"
       />
       <Image
-        src={hero}
-        class="absolute -top-10 right-0 z-20 min-h-48 w-[58%] scale-120 object-cover object-center [clip-path:inset(0_45%_0_0)]"
-        alt="Woman practicing a seated yoga pose"
-        loading="eager"
-        fetchpriority="high"
+        {...heroImage}
+        class="absolute inset-0 z-20 size-full max-w-none [clip-path:inset(0_48%_0_0)]"
+        alt=""
       />
-
-      <div
-        class="absolute inset-y-0 left-0 z-10 w-full bg-linear-to-r from-lilac via-lilac/95 to-transparent sm:w-[62%] lg:w-[52%]"
-      >
-      </div>
 
       <svg
-        viewBox="0 0 1600 600"
-        preserveAspectRatio="xMidYMid slice"
-        class="pointer-events-none absolute inset-0 z-10 size-full"
+        viewBox="532 -99 1050 700"
+        class="pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
         aria-hidden="true"
       >
         <path
@@ -56,7 +69,7 @@ const heroRibbonText =
           letter-spacing="1.25"
         >
           <textPath href="#yoga-hero-ribbon-desktop" startOffset="0%">
-            {heroRibbonText.repeat(4)}
+            {heroRibbonText.repeat(6)}
             <animate
               attributeName="startOffset"
               from="0%"
@@ -69,74 +82,82 @@ const heroRibbonText =
     </div>
 
     <!-- Hero Content (Text) -->
-    <div class="relative z-20 flex min-h-auto items-center lg:min-h-117.5">
+    <div class="relative z-20 flex items-center">
       <div class="max-w-142.5">
         <span
           data-motion-item
-          class="inline-flex rounded-full border border-black/20 bg-white/35 px-4 py-2 text-xs font-medium backdrop-blur"
+          class="liquid-glass inline-flex rounded-full px-4 py-2 text-sm font-medium shadow-sm"
+          data-liquid-glass
         >
-          Mind-Body-Soul Balance
+          Mind, body, and soul
         </span>
         <h1
           data-motion-item
-          class="mt-7 text-[clamp(2.5rem,4.7vw,5rem)] leading-[0.95] font-medium tracking-[-0.06em]"
+          class="mt-5 text-[clamp(2.5rem,4.7vw,5rem)] leading-[0.95] font-medium tracking-[-0.06em]"
         >
-          Achieve balance in mind, body, and soul.
+          Find balance in mind, body, and soul.
         </h1>
         <p
           data-motion-item
-          class="mt-6 max-w-md text-sm leading-5 text-black/70"
+          class="mt-4 max-w-md text-base leading-relaxed text-black/70"
         >
-          Lorem ipsum dolor sit amet consectetur. Semper malesuada ut
-          ullamcorper sed tortor curabitur.
+          Slow down, breathe, and move with intention. Our guided yoga classes
+          help you build strength and ease stress, whatever your level.
         </p>
       </div>
     </div>
 
-    <!-- Mobile Visual Layer (visible on mobile, hidden on lg) -->
+    <!-- Mobile Visual Layer (phones and tablets, hidden from xl) -->
     <div
-      class="relative -mx-7 mt-8 -mb-12 h-72 overflow-hidden sm:-mx-12 sm:h-96 lg:hidden"
+      class="[container-type:size] relative -mx-6 mt-6 -mb-12 min-h-60 flex-1 sm:-mx-10 sm:mt-10 sm:min-h-80 lg:-mx-14 lg:-mb-14 xl:hidden"
     >
-      <Image
-        src={hero}
-        class="absolute bottom-0 left-1/2 h-[120%] w-auto -translate-x-1/2 object-contain object-bottom [clip-path:inset(0_0_0_50%)]"
-        alt="Woman practicing a seated yoga pose"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <Image
-        src={hero}
-        class="absolute bottom-0 left-1/2 z-20 h-[120%] w-auto -translate-x-1/2 object-contain object-bottom [clip-path:inset(0_45%_0_0)]"
-        alt="Woman practicing a seated yoga pose"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <div class="[container-type:size] absolute inset-0">
+        <div
+          class="absolute bottom-0 left-1/2 aspect-3/2 h-[min(114cqh,105cqw)] -translate-x-1/2 sm:right-0 sm:left-auto sm:h-[min(114cqh,82cqw)] sm:translate-x-0"
+        >
+          <Image
+            {...heroImage}
+            class="absolute inset-0 size-full max-w-none mask-[linear-gradient(to_bottom,transparent_11%,black_24%)] [clip-path:inset(0_0_0_50%)]"
+            alt="Woman leaning back in a yoga stretch with her arms extended"
+          />
+          <Image
+            {...heroImage}
+            class="absolute inset-0 z-20 size-full max-w-none mask-[linear-gradient(to_bottom,transparent_11%,black_24%)] [clip-path:inset(0_48%_0_0)]"
+            alt=""
+          />
 
-      <svg
-        viewBox="0 0 500 320"
-        preserveAspectRatio="xMidYMid meet"
-        class="pointer-events-none absolute inset-0 z-10 size-full"
-        aria-hidden="true"
-      >
-        <path
-          id="yoga-hero-ribbon-mobile"
-          d="M20 50C130 90 140 230 255 230C360 230 390 120 485 100"
-          fill="none"
-          stroke="#7665ac"
-          stroke-width="38"
-          stroke-linecap="round"></path>
-        <text fill="white" font-size="11" font-weight="600" letter-spacing="1">
-          <textPath href="#yoga-hero-ribbon-mobile" startOffset="0%">
-            {heroRibbonText.repeat(4)}
-            <animate
-              attributeName="startOffset"
-              from="0%"
-              to="-50%"
-              dur="20s"
-              repeatCount="indefinite"></animate>
-          </textPath>
-        </text>
-      </svg>
+          <svg
+            viewBox="0 0 500 320"
+            preserveAspectRatio="xMidYMid meet"
+            class="pointer-events-none absolute inset-x-[14%] top-[25%] z-10 aspect-[500/320] h-auto w-[72%] overflow-visible"
+            aria-hidden="true"
+          >
+            <path
+              id="yoga-hero-ribbon-mobile"
+              d="M-900 60C-600 160 -250 -48 20 50C130 90 140 230 255 230C360 230 390 120 485 100C580 80 660 90 800 120"
+              fill="none"
+              stroke="#7665ac"
+              stroke-width="38"
+              stroke-linecap="round"></path>
+            <text
+              fill="white"
+              font-size="11"
+              font-weight="600"
+              letter-spacing="1"
+            >
+              <textPath href="#yoga-hero-ribbon-mobile" startOffset="0%">
+                {heroRibbonText.repeat(6)}
+                <animate
+                  attributeName="startOffset"
+                  from="0%"
+                  to="-50%"
+                  dur="20s"
+                  repeatCount="indefinite"></animate>
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
 </section>

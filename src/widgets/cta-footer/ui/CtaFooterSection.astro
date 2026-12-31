@@ -1,5 +1,5 @@
 ---
-import { AppButton } from "@/shared/ui";
+import { AppButton, BrandLogo } from "@/shared/ui";
 
 const footerGroups = [
   {
@@ -8,7 +8,7 @@ const footerGroups = [
   },
   {
     title: "Company",
-    links: ["Our purpose", "Our team", "Career", "Journal"],
+    links: ["Our purpose", "Our team", "Careers", "Journal"],
   },
   {
     title: "Support",
@@ -17,18 +17,18 @@ const footerGroups = [
 ];
 
 const callToActionRibbonPhrase =
-  "Individuals of all experience levels • Designed to enhance flexibility • Build strength and promote deep relaxation • ";
+  "Classes for every experience level • Improve your flexibility • Build strength • Find deep relaxation • ";
 
-const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
+const callToActionRibbonText = callToActionRibbonPhrase.repeat(6);
 ---
 
 <section
   id="contact"
   data-motion-section
-  class="motion-reveal scroll-mt-28 bg-white pt-4"
+  class="motion-reveal scroll-mt-20 bg-white"
 >
   <div
-    class="relative overflow-hidden rounded-[2.25rem] bg-linear-to-r from-[#ebe9f8] via-[#f1ecfb] to-[#f5f3ff] px-7 pb-10 sm:px-12 lg:px-16"
+    class="relative overflow-hidden rounded-[2.25rem] bg-linear-to-r from-[#ebe9f8] via-[#f1ecfb] to-[#f5f3ff] px-6 pb-6 sm:px-10 lg:px-12"
   >
     <svg
       viewBox="0 0 1500 520"
@@ -63,38 +63,35 @@ const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
     </svg>
 
     <div
-      class="relative z-10 mx-auto flex min-h-100 max-w-3xl flex-col items-center justify-start pt-32 text-center sm:min-h-100 sm:pt-36"
+      class="relative z-10 mx-auto flex max-w-3xl flex-col items-center justify-start pt-30 pb-12 text-center sm:pt-32"
     >
       <h2
         data-motion-item
         class="mx-auto max-w-2xl text-4xl leading-[0.94] font-medium tracking-tighter sm:text-5xl"
       >
-        Improve flexibility, strength, and peace.
+        Build flexibility, strength, and inner peace
       </h2>
       <div data-motion-item>
-        <AppButton href="mailto:hello@serenityyoga.com" className="mt-5">
+        <AppButton href="mailto:hello@heningyoga.com" className="mt-5">
           Get started
           <span aria-hidden="true">↗</span>
         </AppButton>
       </div>
     </div>
 
-    <footer class="relative z-10 border-t border-black/15 pt-12 pb-6">
-      <div class="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+    <footer class="relative z-10 border-t border-black/15 pt-9 pb-0">
+      <div
+        class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_0.8fr_1.2fr]"
+      >
         <!-- Brand & Newsletter -->
-        <div data-motion-item class="flex flex-col items-start">
-          <a href="#home" class="flex items-center gap-2.5">
-            <span
-              class="grid size-7 place-items-center rounded-full bg-ink text-xs font-bold text-white"
-              >S</span
-            >
-            <span class="text-sm font-semibold tracking-[0.08em]"
-              >SERENITY YOGA</span
-            >
-          </a>
-          <p class="mt-4 max-w-xs text-xs leading-5 text-black/60">
-            Empowering you to find balance and inner peace through the practice
-            of yoga and mindfulness.
+        <div
+          data-motion-item
+          class="col-span-2 flex flex-col items-start md:col-span-3 lg:col-span-1"
+        >
+          <a href="#home" class="text-2xl"><BrandLogo /></a>
+          <p class="mt-4 max-w-xs text-sm leading-5 text-black/60">
+            Helping you find balance and inner peace through yoga and
+            mindfulness.
           </p>
 
           <form
@@ -105,13 +102,14 @@ const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
           >
             <input
               type="email"
-              placeholder="Your email address"
+              placeholder="Your email"
+              aria-label="Your email"
               required
-              class="w-full bg-transparent px-4 text-xs text-black outline-none placeholder:text-black/40"
+              class="w-full min-w-0 bg-transparent px-4 text-sm text-black outline-none placeholder:text-black/40"
             />
             <button
               type="submit"
-              class="shrink-0 rounded-full bg-[#7665ac] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#645398]"
+              class="shrink-0 rounded-full bg-[#7665ac] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#645398]"
             >
               Subscribe
             </button>
@@ -120,8 +118,8 @@ const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
 
         <!-- Inspiration -->
         <div data-motion-item>
-          <h3 class="text-sm font-semibold text-black">Inspiration</h3>
-          <ul class="mt-4 space-y-2.5 text-xs text-black/60">
+          <h3 class="text-base font-semibold text-black">Inspiration</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-black/60">
             <li>
               <a href="#" class="transition hover:text-black">Online yoga</a>
             </li>
@@ -148,26 +146,26 @@ const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
 
         <!-- Company -->
         <div data-motion-item>
-          <h3 class="text-sm font-semibold text-black">Company</h3>
-          <ul class="mt-4 space-y-2.5 text-xs text-black/60">
+          <h3 class="text-base font-semibold text-black">Company</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-black/60">
             <li>
               <a href="#" class="transition hover:text-black">Our purpose</a>
             </li>
             <li>
               <a href="#" class="transition hover:text-black">Our team</a>
             </li>
-            <li><a href="#" class="transition hover:text-black">Career</a></li>
+            <li><a href="#" class="transition hover:text-black">Careers</a></li>
           </ul>
         </div>
 
-        <!-- Contact Info -->
-        <div data-motion-item>
-          <h3 class="text-sm font-semibold text-black">Contact Info</h3>
-          <ul class="mt-4 space-y-2 text-xs leading-5 text-black/60">
+        <!-- Contact info -->
+        <div data-motion-item class="col-span-2 md:col-span-1">
+          <h3 class="text-base font-semibold text-black">Contact info</h3>
+          <ul class="mt-4 space-y-2 text-sm leading-5 text-black/60">
             <li>123 Wellness Way</li>
-            <li>Serenity City, SC 12345</li>
+            <li>Wellness City, WC 12345</li>
             <li class="pt-1">Phone: (123) 456-7890</li>
-            <li>Email: hello@serenityyoga.com</li>
+            <li>Email: hello@heningyoga.com</li>
           </ul>
 
           <!-- Social Icons -->
@@ -214,12 +212,12 @@ const callToActionRibbonText = callToActionRibbonPhrase.repeat(4);
 
       <div
         data-motion-item
-        class="mt-12 flex flex-col gap-3 border-t border-black/15 pt-6 text-xs text-black/45 sm:flex-row sm:items-center sm:justify-between"
+        class="mt-8 flex flex-col gap-3 border-t border-black/15 pt-6 text-sm text-black/45 sm:flex-row sm:items-center sm:justify-between"
       >
-        <p>© 2026 Serenity Yoga. All rights reserved.</p>
+        <p>© 2026 Hening Yoga. All rights reserved.</p>
         <div class="flex gap-5">
           <a href="#">Privacy policy</a>
-          <a href="#">Terms</a>
+          <a href="#">Terms of service</a>
         </div>
       </div>
     </footer>

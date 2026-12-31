@@ -15,48 +15,51 @@ const frequentlyAskedQuestions = [
   {
     question: "What types of yoga do you offer?",
     answer:
-      "We offer Hatha, Vinyasa, restorative yoga, breathwork, meditation, and prenatal sessions.",
+      "We offer Hatha, Vinyasa, restorative, and prenatal yoga, along with breathwork and meditation.",
   },
   {
     question: "How early should I arrive?",
     answer:
-      "Please arrive around 10–15 minutes before class so you have time to settle in.",
+      "Please arrive 10–15 minutes before class so you have time to settle in.",
   },
   {
     question: "What if I have an injury?",
     answer:
-      "Tell your instructor before class. They will offer modifications suited to your comfort and ability.",
+      "Let your instructor know before class. They will offer modifications suited to your comfort and ability.",
   },
 ];
 ---
 
 <section
-  id="about"
+  id="faq"
   data-motion-section
-  class="motion-reveal scroll-mt-28 bg-white py-4"
+  class="motion-reveal scroll-mt-20 bg-white pb-3"
 >
   <div
-    class="grid gap-14 rounded-[2.25rem] border border-black/10 bg-white px-7 py-16 sm:px-12 lg:grid-cols-[0.7fr_1.3fr] lg:px-16 lg:py-24"
+    class="grid gap-8 rounded-[2.25rem] border border-black/10 bg-white px-6 py-10 sm:px-10 lg:grid-cols-[0.7fr_1.3fr] lg:p-12"
   >
     <div>
       <span
         data-motion-item
-        class="inline-flex rounded-full border border-black/15 px-4 py-2 text-xs"
+        class="inline-flex rounded-full border border-black/15 px-4 py-2 text-sm"
       >
-        Questions & answers
+        Questions and answers
       </span>
       <h2
         data-motion-item
-        class="mt-7 text-5xl leading-[0.92] font-medium tracking-[-0.055em] sm:text-6xl"
+        class="mt-5 text-5xl leading-[0.92] font-medium tracking-[-0.055em] sm:text-6xl"
       >
-        Frequently asked questions.
+        Frequently asked questions
       </h2>
-      <p data-motion-item class="mt-7 max-w-sm text-sm leading-6 text-black/55">
-        Still curious about our yoga classes? Our team is here to answer every
-        question and help you get started.
+      <p
+        data-motion-item
+        class="mt-4 max-w-sm text-base leading-relaxed text-black/55"
+      >
+        Still curious about our yoga classes? Our team is here to answer your
+        questions and help you get started.
       </p>
       <div data-motion-item>
-        <AppButton href="#contact" variant="outline" className="mt-8">
+        <AppButton href="#contact" variant="outline" className="mt-6">
           Talk to our team
         </AppButton>
       </div>
@@ -72,15 +75,15 @@ const frequentlyAskedQuestions = [
               class="faq-item group border-b border-black/15"
               open={questionIndex === 0}
             >
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-sm font-semibold select-none">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4.5 text-base font-semibold select-none">
                 {frequentlyAskedQuestion.question}
-                <span class="text-xl font-normal transition-transform duration-300 group-open:rotate-45">
+                <span class="shrink-0 text-xl font-normal transition-transform duration-300 group-open:rotate-45">
                   +
                 </span>
               </summary>
               <div class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-open:grid-rows-[1fr] group-open:opacity-100">
                 <div class="overflow-hidden">
-                  <p class="max-w-2xl pr-10 pb-6 text-sm leading-6 text-black/55">
+                  <p class="max-w-2xl pr-10 pb-5 text-base leading-relaxed text-black/55">
                     {frequentlyAskedQuestion.answer}
                   </p>
                 </div>

@@ -1,19 +1,28 @@
 ---
 import "@/app/styles/global.css";
+import geistFont from "@/shared/assets/fonts/Geist/Geist-Variable-latin.woff2?url";
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href={geistFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta
       name="description"
-      content="Serenity Yoga membantu Anda menemukan keseimbangan tubuh dan pikiran melalui kelas yoga yang hangat dan inklusif."
+      content="Hening Yoga helps you find balance in body and mind through warm, welcoming yoga classes for every level."
     />
-    <title>Serenity Yoga — Mind, Body, Soul</title>
+    <title>Hening Yoga — Mind, Body, and Soul</title>
   </head>
   <body>
     <slot />

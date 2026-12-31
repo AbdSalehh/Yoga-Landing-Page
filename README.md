@@ -1,6 +1,6 @@
-﻿# Serenity Yoga Company Profile
+﻿# Hening Yoga Company Profile
 
-Landing page statis Serenity Yoga berbasis Astro, Vue islands, TypeScript, Tailwind CSS, dan Motion.
+Landing page statis Hening Yoga berbasis Astro, Vue islands, TypeScript, Tailwind CSS, dan Motion.
 
 ## Prasyarat
 
