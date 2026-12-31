@@ -13,9 +13,7 @@ import { TrainersSection } from "@/widgets/trainers";
 <BaseLayout>
   <SiteHeader />
 
-  <main
-    class="mx-auto w-full max-w-[1680px] bg-white px-2 pb-3 sm:px-3 lg:px-4"
-  >
+  <main class="w-full bg-white px-2 pb-3 sm:px-3 lg:px-4">
     <HeroSection />
     <BenefitsSection />
     <TestimonialsSection />
@@ -28,6 +26,16 @@ import { TrainersSection } from "@/widgets/trainers";
 
 <script>
   import { animate, inView, stagger } from "motion";
+  import { createLiquidGlass, createSmoothScroll } from "@/shared/lib";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-liquid-glass]")
+    .forEach((glassElement) =>
+      // Drawing takes a moment, so each glass waits until it's nearly in view.
+      inView(glassElement, () => void createLiquidGlass(glassElement), {
+        margin: "50% 0px",
+      }),
+    );
 
   // Force scroll to top on refresh/load
   if (typeof window !== "undefined") {
@@ -39,6 +47,8 @@ import { TrainersSection } from "@/widgets/trainers";
       window.scrollTo(0, 0);
     });
   }
+
+  createSmoothScroll();
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -53,19 +63,10 @@ import { TrainersSection } from "@/widgets/trainers";
         const itemElements =
           sectionElement.querySelectorAll<HTMLElement>("[data-motion-item]");
 
-        if (itemElements.length > 0) {
-          animate(
-            itemElements,
-            {
-              opacity: 0,
-              y: 36,
-              scale: 0.98,
-            },
-            {
-              duration: 0,
-            },
-          );
-        }
+        itemElements.forEach((itemElement) => {
+          itemElement.style.opacity = "0";
+          itemElement.style.transform = "translateY(36px) scale(0.98)";
+        });
 
         inView(
           sectionElement,

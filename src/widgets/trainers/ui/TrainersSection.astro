@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { coverImageSizes } from "@/shared/lib";
 import {
   aaronPatelImage,
   mayaSharmaImage,
@@ -28,22 +29,23 @@ const trainers = [
 <section
   id="trainers"
   data-motion-section
-  class="motion-stagger scroll-mt-28 bg-white py-4"
+  class="motion-stagger scroll-mt-20 bg-white py-3"
 >
   <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <article
       data-motion-item
-      class="motion-card relative h-95 overflow-hidden rounded-[1.75rem] bg-[#a88968] p-6 text-white xl:h-115 xl:p-7"
+      class="motion-card relative h-88 overflow-hidden rounded-[1.75rem] bg-[#a88968] p-6 text-white xl:h-100 xl:p-7"
     >
       <span
-        class="relative z-20 inline-flex rounded-full border border-white/35 bg-white/10 px-3 py-1.5 text-[10px] tracking-[0.15em] uppercase backdrop-blur"
+        data-liquid-glass
+        class="liquid-glass relative z-20 inline-flex rounded-full px-3 py-1.5 text-xs tracking-[0.15em] uppercase shadow-sm [--glass-tint:rgb(255_255_255/0.12)]"
       >
-        Instructors
+        Our team
       </span>
       <h2
         class="relative z-20 mt-5 max-w-48 text-3xl leading-[0.95] font-medium tracking-tighter xl:text-4xl"
       >
-        Meet Our Expert Instructors
+        Meet our expert instructors
       </h2>
 
       <svg
@@ -54,7 +56,7 @@ const trainers = [
       >
         <path
           id="trainer-card-ribbon"
-          d="M-65 245C82 190 181 327 465 205"
+          d="M-65 272C82 217 181 354 465 232"
           fill="none"
           stroke="#c7aa89"
           stroke-width="38"
@@ -65,14 +67,14 @@ const trainers = [
           font-weight="500"
           letter-spacing="0.8"
         >
-          <textPath href="#trainer-card-ribbon" startOffset="8%">
-            expert teachers • mindful movement • meet the instructors •
+          <textPath href="#trainer-card-ribbon" startOffset="14%">
+            expert guidance • mindful movement • personal support
           </textPath>
         </text>
       </svg>
 
       <p
-        class="absolute inset-x-6 bottom-6 z-20 text-sm leading-6 text-white/75 xl:inset-x-7"
+        class="absolute inset-x-6 bottom-6 z-20 text-base leading-relaxed text-white/75 xl:inset-x-7"
       >
         Learn from caring, experienced teachers who make every class feel
         welcoming and personal.
@@ -83,18 +85,27 @@ const trainers = [
       trainers.map((trainer) => (
         <article
           data-motion-item
-          class="motion-card group relative h-95 overflow-hidden rounded-[1.75rem] xl:h-115"
+          class="motion-card group relative h-88 overflow-hidden rounded-[1.75rem] xl:h-100"
         >
           <Image
             src={trainer.image}
             alt={`${trainer.name} practicing yoga`}
+            widths={[480, 768, 1080, 1600]}
+            sizes={coverImageSizes(trainer.image, 25, {
+              phone: "96vw",
+              tablet: "48vw",
+              desktop: "24vw",
+            })}
             loading="lazy"
             class="absolute inset-0 size-full rounded-[1.75rem] object-cover transition duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent" />
-          <div class="absolute inset-x-3 bottom-3 rounded-2xl border border-white/20 bg-black/25 px-4 py-3 text-center text-white backdrop-blur-xl">
+          <div
+            data-liquid-glass
+            class="liquid-glass absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3 text-center text-white shadow-sm [--glass-tint:rgb(0_0_0/0.38)]"
+          >
             <p class="text-base font-semibold">{trainer.name}</p>
-            <p class="mt-1 text-xs text-white/70">{trainer.specialty}</p>
+            <p class="mt-1 text-sm text-white/70">{trainer.specialty}</p>
           </div>
         </article>
       ))

@@ -21,13 +21,13 @@ const properties = withDefaults(
 
 const buttonClassName = computed(() =>
   cn(
-    "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40",
+    "inline-flex items-center justify-center gap-2 rounded-full text-base font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40",
     properties.variant === "dark" &&
       "bg-ink px-5 py-3 text-white hover:-translate-y-0.5 hover:bg-black",
     properties.variant === "light" &&
       "bg-white px-5 py-3 text-ink hover:-translate-y-0.5 hover:bg-white/85",
     properties.variant === "outline" &&
-      "border border-ink/20 bg-white/70 px-5 py-3 text-ink backdrop-blur hover:border-ink/50",
+      "liquid-glass px-5 py-3 text-ink shadow-md hover:-translate-y-0.5",
     properties.variant === "icon" &&
       "size-11 bg-white text-ink hover:rotate-12 hover:bg-lilac",
     properties.className,
@@ -42,6 +42,7 @@ const buttonClassName = computed(() =>
     :type="href ? undefined : 'button'"
     :class="buttonClassName"
     :aria-label="ariaLabel"
+    :data-liquid-glass="variant === 'outline' ? '' : undefined"
   >
     <slot />
   </component>
